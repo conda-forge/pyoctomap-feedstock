@@ -1,5 +1,5 @@
 {% set name = "pyoctomap" %}
-{% set version = "1.2.2" %}
+{% set version = "2.0.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,10 +7,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 12385e0e523a96b64e0be11bb05ebabb30cafe37ad8af201f0b9feee4395b2ea
+  sha256: 6b1a23307b26551703749473c1e96068e817a0188682344f3c0cc19bf007f3b1
 
 build:
-  number: 2
+  number: 0
   skip: true  # [py<38]
 
 requirements:
@@ -26,7 +26,7 @@ requirements:
     - numpy
     # Reuse the existing conda-forge C++ package instead of vendoring:
     # https://github.com/conda-forge/octomap-feedstock
-    - octomap
+    - octomap >=2.0.1
   run:
     - python
 
